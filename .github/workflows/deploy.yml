@@ -1,7 +1,7 @@
 ```yaml
 name: Node.js Docker EC2 Deployment
 
-on:
+'on':
   push:
     branches:
       - main
@@ -10,7 +10,6 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -33,7 +32,6 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-
     steps:
       - name: Deploy on EC2
         uses: appleboy/ssh-action@v1.2.0
