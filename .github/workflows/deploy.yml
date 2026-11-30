@@ -1,3 +1,4 @@
+```yaml
 name: Node.js Docker EC2 Deployment
 
 on:
@@ -8,12 +9,10 @@ on:
   workflow_dispatch:
 
 jobs:
-
   build-and-push:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -29,15 +28,14 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/node1:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/node1:${{ github.sha }}
+            ramsomvanshi/node1:latest
+            ramsomvanshi/node1:${{ github.sha }}
 
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Deploy on EC2
         uses: appleboy/ssh-action@v1.2.0
         env:
@@ -49,7 +47,7 @@ jobs:
           envs: DOCKERHUB_USERNAME
 
           script: |
-            sudo docker pull $DOCKERHUB_USERNAME/node1:latest
+            sudo docker pull ramsomvanshi/node1:latest
 
             sudo docker stop node1 || true
 
@@ -59,6 +57,7 @@ jobs:
               --name node1 \
               --restart always \
               -p 80:3000 \
-              $DOCKERHUB_USERNAME/node1:latest
+              ramsomvanshi/node1:latest
 
             sudo docker ps
+```
